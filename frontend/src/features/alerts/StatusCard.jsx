@@ -6,7 +6,7 @@ const LABEL = { ok: ['✔', 'On track'], warning: ['!', 'Almost there'], danger:
 export default function StatusCard({ budget: x }) {
   const [icon, text] = LABEL[x.status];
   return (
-    <div className={'status-card ' + x.status}>
+    <div className={'status-card ' + x.status} tabIndex={0}>
       <span className="status-ico">{icon}</span>
       <h3 className="cap">{x.period} budget</h3><b>{text}</b>
       <Progress percent={x.percent} status={x.status} />

@@ -22,3 +22,24 @@ th, td { text-align: left; padding: .65rem .6rem; border-bottom: 1px solid var(-
 .cat-card:hover, .cat-card:focus-within { transform: translateY(-8px) scale(1.06); box-shadow: 0 16px 30px rgba(13, 38, 68, .2); border-color: var(--teal); background: var(--soft); position: relative; z-index: 1; }
 .cat-icon { display: inline-block; transition: transform .22s ease; }
 .cat-card:hover .cat-icon, .cat-card:focus-within .cat-icon { transform: scale(1.3) rotate(-8deg); }
+
+/* Budget alert blocks (Daily / Weekly / Monthly) pop up on hover */
+.status-card {
+  transition: transform .25s ease, box-shadow .25s ease;
+  cursor: default;
+}
+.status-card:hover,
+.status-card:focus-visible {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 16px 30px rgba(13, 38, 68, .22);
+  position: relative;
+  z-index: 1;
+}
+.status-card:hover .status-ico,
+.status-card:focus-visible .status-ico {
+  transform: scale(1.25) rotate(-8deg);
+}
+.status-ico {
+  display: inline-block;
+  transition: transform .25s ease;
+}
