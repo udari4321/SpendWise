@@ -1,0 +1,8 @@
+@media (max-width: 900px) {
+  .sidebar { position: fixed; left: -250px; top: 0; z-index: 20; transition: left .25s; width: 240px; } .sidebar.open { left: 0; } .menu { display: block; }
+  .grid-2, .grid-side, .stat-row, .hero, .auth { grid-template-columns: 1fr; } .auth-side { padding: 1.5rem; } .auth-side p { font-size: 1.2rem; }
+  .auth-side .auth-art { width: 150px; margin: .75rem 0; }
+  .form-grid { grid-template-columns: 1fr; } .content { padding: 1rem; } .topbar { padding: .6rem 1rem; }
+}
+@media print { .sidebar, .topbar, .filters, .page-actions { display: none !important; } .content { padding: 0; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

@@ -1,0 +1,4 @@
+/* auth */
+.auth { display: grid; grid-template-columns: 1fr 1.2fr; min-height: 100vh; } .auth-side { background: linear-gradient(160deg, var(--navy), #0f4d63); color: #fff; padding: 2.5rem; display: flex; flex-direction: column; justify-content: space-between; } .auth-side p { font-family: 'Bricolage Grotesque'; font-size: 1.8rem; font-weight: 700; max-width: 14ch; }
+.auth-main { display: grid; place-items: center; padding: 1.5rem; } .auth-card { width: min(420px, 100%); } .auth-card h1 { margin-bottom: 1.2rem; }
+.auth-side .auth-art { width: min(300px, 85%); height: auto; align-self: center; margin: auto 0; }
