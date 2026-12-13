@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { budgetsApi } from '@/api/budgets';
 import { categoriesApi } from '@/api/categories';
 import { useLoad } from '@/hooks/useLoad';
@@ -11,7 +12,9 @@ import CategoryAllocations from './CategoryAllocations';
 export default function BudgetPage() {
   const budgets = useLoad(budgetsApi.get);
   const cats = useLoad(categoriesApi.list);
-  const [period, setPeriod] = useState('monthly');
+    const [params] = useSearchParams();
+  const fromLink = params.get('period');
+  const [period, setPeriod] = useState(['daily', 'weekly', 'monthly'].includes(fromLink) ? fromLink : 'monthly');
   const [amount, setAmount] = useState('');
   const [alloc, setAlloc] = useState({});
   const [ok, setOk] = useState('');

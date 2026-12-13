@@ -29,7 +29,7 @@ return [
     ['GET', '/savings/history', 'savings_history'],          ['DELETE', '/savings/contributions/(\d+)', 'contributions_delete'],
 
     // Notifications
-    ['GET', '/notifications', 'notifications_list'], ['POST', '/notifications/read-all', 'notifications_read_all'],
+    ['GET', '/notifications', 'notifications_list'], ['POST', '/notifications/read-all', 'notifications_read_all'],['POST', '/notifications/(\d+)/read', 'notification_read'],
 
     // Dashboard, analytics, insights, reports
     ['GET', '/dashboard', 'dashboard'], ['GET', '/analytics', 'analytics'],

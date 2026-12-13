@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { categoriesApi } from '@/api/categories';
 import { expensesApi } from '@/api/expenses';
 import { useLoad } from '@/hooks/useLoad';
@@ -13,8 +13,15 @@ import Pagination from './Pagination';
 const DEFAULTS = { q: '', category_id: '', from: monthStart(), to: monthEnd(), sort: 'date', dir: 'desc', page: 1 };
 
 export default function ExpenseHistoryPage() {
-  const [filters, setFilters] = useState(DEFAULTS);
-  const [applied, setApplied] = useState(DEFAULTS); // filters after a short typing delay
+  const [params] = useSearchParams();
+  const start = {
+    ...DEFAULTS,
+    category_id: params.get('category_id') || '',
+    from: params.get('from') || DEFAULTS.from,
+    to: params.get('to') || DEFAULTS.to,
+  };
+  const [filters, setFilters] = useState(start);
+  const [applied, setApplied] = useState(start); // filters after a short typing delay
   const [editing, setEditing] = useState(null);
   const [msg, setMsg] = useState('');
   const cats = useLoad(categoriesApi.list);

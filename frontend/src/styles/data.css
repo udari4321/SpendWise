@@ -87,3 +87,8 @@ th, td { text-align: left; padding: .65rem .6rem; border-bottom: 1px solid var(-
 .pop-stats .stat:focus-visible b {
   transform: scale(1.08);
 }
+
+/* Clickable alert rows */
+.list li.alert-li { padding: 0; }
+.alert-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; width: 100%; padding: .7rem .6rem; background: none; border: 0; border-radius: 8px; font: inherit; color: inherit; text-align: left; cursor: pointer; transition: background .2s; }
+.alert-row:hover, .alert-row:focus-visible { background: var(--soft); }
