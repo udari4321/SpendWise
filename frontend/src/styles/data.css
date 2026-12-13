@@ -43,3 +43,25 @@ th, td { text-align: left; padding: .65rem .6rem; border-bottom: 1px solid var(-
   display: inline-block;
   transition: transform .25s ease;
 }
+
+/* Spending insight blocks pop up on hover */
+.insight {
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+  cursor: default;
+}
+.insight:hover,
+.insight:focus-visible {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 14px 28px rgba(13, 38, 68, .2);
+  background: var(--soft);
+  position: relative;
+  z-index: 1;
+}
+.insight span {
+  display: inline-block;
+  transition: transform .25s ease;
+}
+.insight:hover span,
+.insight:focus-visible span {
+  transform: scale(1.3) rotate(-8deg);
+}

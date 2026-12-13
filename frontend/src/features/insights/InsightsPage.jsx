@@ -11,7 +11,7 @@ export default function InsightsPage() {
     <>
       <PageHead title="Spending insights" sub="Simple observations calculated from your own records." />
       <div className="insights">
-        {data.items.map((i, k) => <div key={k} className={'insight ' + i.type}><span>{ICON[i.type]}</span><p>{i.text}</p></div>)}
+        {data.items.map((i, k) => <div key={k} className={'insight ' + i.type} tabIndex={0}><span>{ICON[i.type]}</span><p>{i.text}</p></div>)}
       </div>
     </>
   );
