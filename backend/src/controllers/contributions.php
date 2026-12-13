@@ -7,7 +7,8 @@ function contributions_create($id) {
     $amount = money($d['amount'] ?? null);
     $date = (string)($d['date'] ?? '');
     $desc = trim((string)($d['description'] ?? ''));
-    if (!$amount) $err['amount'] = 'Enter an amount greater than zero.';
+        if ($e = amount_error($d['amount'] ?? null)) $err['amount'] = $e;
+    elseif (!$amount) $err['amount'] = 'Amount must be at least 0.01.';
     if (!valid_date($date)) $err['date'] = 'Choose a valid date.';
     if (mb_strlen($desc) > 255) $err['description'] = 'Keep the description under 255 characters.';
     if (!$err && $amount > totals($uid)['balance']) {

@@ -21,7 +21,8 @@ function goal_input(): array {
     $target = money($d['target_amount'] ?? null);
     $date = $d['target_date'] ?? null; $date = ($date === '' ? null : $date);
     if ($name === '' || mb_strlen($name) > 100) $err['name'] = 'Enter a goal name up to 100 characters.';
-    if (!$target) $err['target_amount'] = 'Enter a target greater than zero.';
+        if ($e = amount_error($d['target_amount'] ?? null)) $err['target_amount'] = $e;
+    elseif (!$target) $err['target_amount'] = 'Amount must be at least 0.01.';
     if ($date !== null && !valid_date($date)) $err['target_date'] = 'Choose a valid deadline or leave it empty.';
     if ($err) fail('Please fix the highlighted fields.', 422, $err);
     return [$name, $target, $date];

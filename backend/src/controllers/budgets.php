@@ -10,7 +10,9 @@ function budgets_save() {
     $period = (string)($d['period'] ?? '');
     if (!in_array($period, ['daily', 'weekly', 'monthly'], true)) fail('Choose daily, weekly or monthly.', 422);
     $amount = money($d['amount'] ?? null);
-    if (!$amount) fail('Enter a budget amount greater than zero.', 422, ['amount' => 'Enter a budget amount greater than zero.']);
+        if ($e = amount_error($d['amount'] ?? null)) fail($e, 422, ['amount' => $e]);
+    $amount = money($d['amount'] ?? null);
+    if (!$amount) fail('Amount must be at least 0.01.', 422, ['amount' => 'Amount must be at least 0.01.']);
     $cats = []; $sum = 0.0;
     foreach ((array)($d['categories'] ?? []) as $c) {
         $a = money($c['amount'] ?? null);
