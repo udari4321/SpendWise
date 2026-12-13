@@ -7,9 +7,16 @@ import { Field, Notice } from '@/components/common';
 export default function PasswordForm() {
   const [pw, setPw] = useState({ current_password: '', new_password: '' });
   const [ok, setOk] = useState('');
-  const { submit, errors, message } = useSubmit(async () => {
+    const { submit, errors, message } = useSubmit(async () => {
     setOk('');
+    const fields = {};
+    if (!pw.current_password) fields.current_password = 'Current password is required.';
+    if (!pw.new_password) fields.new_password = 'New password is required.';
+    if (Object.keys(fields).length) {
+      throw Object.assign(new Error('Please fill in the required fields.'), { fields });
+    }
     const r = await authApi.changePassword(pw);
+    
     setCsrf(r.csrf);   // other devices are signed out, this one gets a new token
     setOk('Password changed.');
     setPw({ current_password: '', new_password: '' });

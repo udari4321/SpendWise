@@ -16,7 +16,12 @@ function profile_update() {
 
 function password_change() {
     $uid = require_auth(); $d = body();
+        $req = [];
+    if ((string)($d['current_password'] ?? '') === '') $req['current_password'] = 'Current password is required.';
+    if ((string)($d['new_password'] ?? '') === '') $req['new_password'] = 'New password is required.';
+    if ($req) fail('Please fill in the required fields.', 422, $req);
     $u = get_user($uid);
+    
     if (!password_verify((string)($d['current_password'] ?? ''), $u['password_hash'])) {
         fail('Your current password is incorrect.', 422, ['current_password' => 'Your current password is incorrect.']);
     }
