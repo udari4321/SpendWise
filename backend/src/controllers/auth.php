@@ -21,6 +21,10 @@ function auth_register() {
 function auth_login() {
     $d = body();
     $email = strtolower(trim((string)($d['email'] ?? '')));
+        $err = [];
+    if ($email === '') $err['email'] = 'Email is required.';
+    if ((string)($d['password'] ?? '') === '') $err['password'] = 'Password is required.';
+    if ($err) fail('Please fill in the required fields.', 422, $err);
     if (login_locked($email)) {
         fail('Too many failed attempts. Please wait ' . LOGIN_LOCK_MINUTES . ' minutes and try again.', 429);
     }

@@ -10,7 +10,16 @@ export default function LoginPage() {
   const { login } = useAuth();
   const nav = useNavigate();
   const [f, setF] = useState({ email: '', password: '' });
-  const { submit, errors, message, busy } = useSubmit(async () => { await login(f.email, f.password); nav('/dashboard'); });
+ const { submit, errors, message, busy } = useSubmit(async () => {
+  const fields = {};
+  if (!f.email.trim()) fields.email = 'Email is required.';
+  if (!f.password) fields.password = 'Password is required.';
+  if (Object.keys(fields).length) {
+    throw Object.assign(new Error('Please fill in the required fields.'), { fields });
+  }
+  await login(f.email, f.password);
+  nav('/dashboard');
+});
 
   return (
     <AuthShell title="Log in" tagline="Welcome back! Log in to continue." image={loginArt} imageAlt="A secure wallet with a shield">
@@ -19,7 +28,7 @@ export default function LoginPage() {
         <Field label="Email address" error={errors.email}>
           <input type="email" autoComplete="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} autoFocus />
         </Field>
-        <Field label="Password">
+        <Field label="Password"error={errors.password}>
           <input type="password" autoComplete="current-password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} />
         </Field>
         <div className="right"><Link to="/forgot" className="small">Forgot password?</Link></div>
