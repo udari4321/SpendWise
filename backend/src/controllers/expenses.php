@@ -10,7 +10,8 @@ function expense_input(int $uid): array {
     $pm = (string)($d['payment_method'] ?? 'Cash');
     $desc = trim((string)($d['description'] ?? ''));
     if ($name === '' || mb_strlen($name) > 150) $err['name'] = 'Enter a name up to 150 characters.';
-    if (!$amount) $err['amount'] = 'Enter an amount greater than zero.';
+        if ($e = amount_error($d['amount'] ?? null)) $err['amount'] = $e;
+    elseif (!$amount) $err['amount'] = 'Amount must be at least 0.01.';
     if (!category_ok($uid, $cid)) $err['category_id'] = 'Choose a category.';
     if (!valid_date($date)) $err['date'] = 'Choose a valid date.';
     if (!in_array($pm, PAYMENT_METHODS, true)) $err['payment_method'] = 'Choose a payment method.';

@@ -27,3 +27,14 @@ function password_error(string $p): ?string {
 function category_ok(int $uid, int $cid): bool {
     return (bool)q('SELECT 1 FROM categories WHERE category_id=? AND (user_id IS NULL OR user_id=?)', [$cid, $uid])->fetchColumn();
 }
+
+// Returns a specific message for each kind of bad amount, or null if the amount is fine
+function amount_error($v): ?string {
+    if ($v === null || trim((string)$v) === '') return 'Amount is required.';
+    if (!is_numeric($v)) return 'Amount must be a number.';
+    $f = (float)$v;
+    if ($f < 0) return 'Amount cannot be negative.';
+    if ($f == 0) return 'Amount must be greater than zero.';
+    if ($f > 99999999.99) return 'Amount is too large.';
+    return null;
+}
