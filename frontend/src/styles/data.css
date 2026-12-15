@@ -92,3 +92,8 @@ th, td { text-align: left; padding: .65rem .6rem; border-bottom: 1px solid var(-
 .list li.alert-li { padding: 0; }
 .alert-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; width: 100%; padding: .7rem .6rem; background: none; border: 0; border-radius: 8px; font: inherit; color: inherit; text-align: left; cursor: pointer; transition: background .2s; }
 .alert-row:hover, .alert-row:focus-visible { background: var(--soft); }
+
+/* Insights: "Today" label and a time on every message, like a chat */
+.day-chip { width: fit-content; margin: 0 auto 1rem; padding: .25rem .95rem; border-radius: 99px; background: var(--soft); color: var(--muted); font-size: .8rem; font-weight: 600; }
+.insight-body { flex: 1; }
+.insight-time { display: block; margin-top: .25rem; text-align: right; font-size: .75rem; color: var(--muted); }
