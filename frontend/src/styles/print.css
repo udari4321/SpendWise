@@ -1,0 +1,52 @@
+/* Printed / PDF report. The formal layout (.report-doc) is invisible on screen
+   but kept at a fixed width so its chart is drawn at the right size. */
+.report-doc {
+  position: absolute; left: -10000px; top: 0; width: 180mm; visibility: hidden; pointer-events: none;
+  background: #fff; color: #14263a; font-size: 10.5pt; line-height: 1.45;
+}
+.report-doc h1, .report-doc h2 { font-family: 'Bricolage Grotesque', Figtree, sans-serif; }
+
+.rd-head { background: #0d2644; color: #fff; padding: 8mm 8mm 6mm; border-bottom: 1.5mm solid #0f9d8c; }
+.rd-brand { font-size: 10pt; letter-spacing: .18em; text-transform: uppercase; color: #7fe0d3; font-weight: 700; }
+.rd-head h1 { font-size: 22pt; margin: 1mm 0 2mm; color: #fff; }
+.rd-period { margin: 0; font-size: 11pt; color: #d6e4f0; }
+
+.rd-meta { width: 100%; border-collapse: collapse; margin: 4mm 0 2mm; font-size: 9.5pt; }
+.rd-meta th { text-align: left; width: 24mm; color: #5d7186; font-weight: 600; padding: 1.2mm 2mm 1.2mm 0; }
+.rd-meta td { padding: 1.2mm 4mm 1.2mm 0; }
+
+.rd-section { margin-top: 7mm; }
+.rd-section h2 { font-size: 13pt; margin: 0 0 3mm; padding-bottom: 1.5mm; border-bottom: .4mm solid #0f9d8c; color: #0d2644; break-after: avoid; }
+
+.rd-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
+.rd-stats div { border: .3mm solid #c9d6de; border-radius: 2mm; padding: 3mm; break-inside: avoid; }
+.rd-stats span { display: block; font-size: 8.5pt; color: #5d7186; text-transform: uppercase; letter-spacing: .04em; }
+.rd-stats b { display: block; font-size: 12.5pt; margin-top: 1mm; color: #0d2644; }
+.rd-points { margin: 3mm 0 0; padding-left: 5mm; font-size: 10pt; }
+
+.rd-chart { height: 68mm; margin-bottom: 4mm; break-inside: avoid; }
+.rd-table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+.rd-table th { background: #e8f5f3; color: #0d2644; text-align: left; padding: 2mm 2.5mm; border-bottom: .4mm solid #0f9d8c; }
+.rd-table td { padding: 1.8mm 2.5mm; border-bottom: .2mm solid #dde7ec; }
+.rd-table th.num, .rd-table td.num { text-align: right; }
+.rd-table thead { display: table-header-group; }
+.rd-table tr { break-inside: avoid; }
+.rd-total td { font-weight: 700; border-top: .4mm solid #0d2644; border-bottom: .4mm solid #0d2644; background: #f4f8fa; }
+.rd-empty { color: #5d7186; font-style: italic; }
+.rd-foot { margin-top: 8mm; font-size: 8.5pt; color: #5d7186; border-top: .2mm solid #c9d6de; padding-top: 2mm; }
+
+@page {
+  size: A4; margin: 14mm 15mm 18mm;
+  @bottom-center { content: 'SpendWise report  |  Page ' counter(page) ' of ' counter(pages); font-size: 8pt; color: #5d7186; }
+}
+
+@media print {
+  html, body { background: #fff !important; }
+  .sidebar, .topbar, .screen-only { display: none !important; }
+  .shell { display: block; min-height: 0; }
+  .content { padding: 0; max-width: none; }
+  .report-doc { position: static; visibility: visible; pointer-events: auto; }
+  .rd-head, .rd-table th, .rd-total td, .rd-stats div {
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+}

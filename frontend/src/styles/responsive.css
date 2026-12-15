@@ -4,5 +4,5 @@
   .auth-side .auth-art { width: 150px; margin: .75rem 0; }
   .form-grid { grid-template-columns: 1fr; } .content { padding: 1rem; } .topbar { padding: .6rem 1rem; }
 }
-@media print { .sidebar, .topbar, .filters, .page-actions { display: none !important; } .content { padding: 0; } }
+
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
