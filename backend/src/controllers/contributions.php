@@ -3,23 +3,39 @@
 
 function contributions_create($id) {
     $uid = require_auth(); $id = (int)$id; $d = body(); $err = [];
-    if (!q('SELECT 1 FROM savings_goals WHERE goal_id=? AND user_id=?', [$id, $uid])->fetchColumn()) fail('Goal not found.', 404);
+    $goal = goals_with_progress($uid, $id)[0] ?? null;
+    if (!$goal) fail('Goal not found.', 404);
+
     $amount = money($d['amount'] ?? null);
     $date = (string)($d['date'] ?? '');
     $desc = trim((string)($d['description'] ?? ''));
-        if ($e = amount_error($d['amount'] ?? null)) $err['amount'] = $e;
+
+    if ($e = amount_error($d['amount'] ?? null)) $err['amount'] = $e;
     elseif (!$amount) $err['amount'] = 'Amount must be at least 0.01.';
-    if (!valid_date($date)) $err['date'] = 'Choose a valid date.';
-    if (mb_strlen($desc) > 255) $err['description'] = 'Keep the description under 255 characters.';
-    if (!$err && $amount > totals($uid)['balance']) {
+    elseif ($goal['remaining'] <= 0) $err['amount'] = 'This goal is already fully funded.';
+    elseif ($amount > $goal['remaining'] + 0.001) {
+        $err['amount'] = 'This goal needs only ' . rs($goal['remaining']) . ' more. Enter ' . rs($goal['remaining']) . ' or less.';
+    }
+    elseif ($amount > totals($uid)['balance']) {
         $err['amount'] = 'Your available balance is ' . rs(totals($uid)['balance']) . '. Add income first or enter a smaller amount.';
     }
+    if (!valid_date($date)) $err['date'] = 'Choose a valid date.';
+    if (mb_strlen($desc) > 255) $err['description'] = 'Keep the description under 255 characters.';
     if ($err) fail('Please fix the highlighted fields.', 422, $err);
+
     q('INSERT INTO savings_transactions (goal_id, amount, transaction_date, description) VALUES (?,?,?,?)', [$id, $amount, $date, $desc ?: null]);
+    $newId = (int)db()->lastInsertId();
     goal_refresh_status($id);
+
     $g = goals_with_progress($uid, $id)[0];
-    if ($g['status'] === 'completed') notify($uid, "Goal reached: {$g['name']} is fully funded.", 'info', "goal{$id}:done");
-    json_out(['id' => (int)db()->lastInsertId()], 201);
+    $completed = $g['status'] === 'completed';
+    if ($completed) {
+        $msg = '🎉 Goal reached! "' . $g['name'] . '" is fully funded (' . rs($g['target_amount']) . ').';
+        notify($uid, $msg, 'info', "goal{$id}:done:$newId");   // also appears in Alert history
+    } else {
+        $msg = 'Saved ' . rs($amount) . ' to "' . $g['name'] . '". ' . rs($g['remaining']) . ' left to reach your goal.';
+    }
+    json_out(['id' => $newId, 'completed' => $completed, 'remaining' => $g['remaining'], 'message' => $msg], 201);
 }
 
 function savings_history() {

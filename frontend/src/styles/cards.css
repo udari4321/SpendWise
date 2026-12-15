@@ -24,3 +24,10 @@
 .legend { list-style: none; padding: 0; margin: 0; flex: 1; min-width: 150px; } .legend li { display: flex; align-items: center; gap: .5rem; padding: .2rem 0; } .legend i { width: 11px; height: 11px; border-radius: 3px; } .legend b { margin-left: auto; }
 .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; } .compare b { display: block; font-size: 1.4rem; }
 .highlight { background: var(--soft); }
+
+/* Dashboard: four stat blocks (balance, income, expenses, savings) */
+.stat-row.four { grid-template-columns: repeat(4, 1fr); }
+.stat.save { border-left-color: #8e6cd8; }
+.stat .hint { display: block; margin-top: .15rem; color: var(--muted); font-size: .78rem; }
+@media (max-width: 1100px) { .stat-row.four { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .stat-row.four { grid-template-columns: 1fr; } }

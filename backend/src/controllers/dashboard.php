@@ -16,6 +16,7 @@ function dashboard() {
     foreach ($cats as &$c) $c['percent'] = pct($c['total'], $total);
     json_out([
         'balance' => $t['balance'],
+        'savings' => $t['savings'],
         'month_income' => income_between($uid, $ms, $me),
         'month_expenses' => $total,
         'today_total' => (float)$todayRow['total'], 'today_count' => (int)$todayRow['n'],

@@ -8,7 +8,13 @@ export default function Topbar({ onMenu }) {
   const { pathname } = useLocation();
   const [unread, setUnread] = useState(0);
 
-  useEffect(() => { notificationsApi.list().then((r) => setUnread(r.unread)).catch(() => {}); }, [pathname]);
+  // Refresh the 🔔 count on every page change, and when a page announces a new notification
+  useEffect(() => {
+    const load = () => notificationsApi.list().then((r) => setUnread(r.unread)).catch(() => {});
+    load();
+    window.addEventListener('sw-notifications', load);
+    return () => window.removeEventListener('sw-notifications', load);
+  }, [pathname]);
 
   return (
     <header className="topbar">

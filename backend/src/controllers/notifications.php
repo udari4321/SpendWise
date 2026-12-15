@@ -13,7 +13,7 @@ function notification_link(?string $key): string {
         [$from, $to] = period_range($m[2], new DateTime($m[3]));
         return "/expenses?category_id={$m[1]}&from=$from&to=$to";
     }
-    if (preg_match('/^goal\d+:done$/', $key)) return '/savings';
+        if (preg_match('/^goal\d+:done/', $key)) return '/savings';
     return '/alerts';
 }
 
