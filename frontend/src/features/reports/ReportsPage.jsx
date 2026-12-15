@@ -7,6 +7,7 @@ import RangePicker from './RangePicker';
 import ReportSummary from './ReportSummary';
 import MonthlyChart from './MonthlyChart';
 import CategoryTable from './CategoryTable';
+import SavingsTable from './SavingsTable';
 
 export default function ReportsPage() {
   const [range, setRange] = useState(rangePreset('year'));
@@ -20,6 +21,7 @@ export default function ReportsPage() {
         <>
           <ReportSummary report={data} />
           <MonthlyChart months={data.months} />
+          <SavingsTable goals={data.savings_by_goal} total={data.savings} />
           <CategoryTable categories={data.categories} />
         </>
       )}
